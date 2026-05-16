@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İG Takipçi Projem - Instafow</title>
+    <style>
+        :root {
+            --bg-color: #0b0b0f;
+            --panel-bg: #13131a;
+            --accent-color: #4f8cff;
+            --text-color: #ffffff;
+            --text-muted: #8a8a93;
+            --border-color: #2d2d35;
+            --success-color: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        section {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 16px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p, li {
+            font-size: 14px;
+            color: #d1d1d6;
+            line-height: 1.6;
+        }
+
+        ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .code-box {
+            position: relative;
+            background: #000000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .code-preview {
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--success-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 80%;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background: var(--accent-color);
+            color: #000000;
+            border: none;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>INSTAFOW</h1>
+        <div class="subtitle">Designed By Efa | v8.1</div>
+    </header>
+
+    <section>
+        <h2>Nedir?</h2>
+        <p>Instafow, Instagram hesabınızdaki takipçileri ve takipleri analiz eden, geri takip etmeyenleri güvenli ve API limitlerine takılmadan listeyip temizlemenizi sağlayan tarayıcı tabanlı bir projedir.</p>
+    </section>
+
+    <section>
+        <h2>Nasıl Kullanılır?</h2>
+        <ol>
+            <li>Aşağıdaki <strong>"Kodu Kopyala"</strong> butonuna basarak sistemi hafızaya alın.</li>
+            <li>Bilgisayarınızdan tarayıcıyı açıp <strong>https://www.instagram.com</strong> adresine gidin ve giriş yapın.</li>
+            <li>Kendi profil sayfanızdayken klavyeden <code>F12</code> tuşuna (veya sağ tıklayıp İncele seçeneğine) basın.</li>
+            <li>Açılan panelde üst menüden <strong>Console (Konsol)</strong> sekmesine tıklayın.</li>
+            <li>Kopyaladığınız kodu buraya yapıştırıp <code>Enter</code> tuşuna basın. Kontrol paneli ekranınızda belirecektir.</li>
+        </ol>
+    </section>
+
+    <div class="code-box">
+        <div class="code-preview">(() => { "use strict"; if (location.hostname !== "www.instagram.com")...</div>
+        <button class="copy-btn" id="copyBtn">
+            <span id="btnText">Kodu Kopyala</span>
+        </button>
+    </div>
+
+    <footer>
+        Kullanım sorumluluğu kullanıcıya aittir. Geliştirici sorumlu tutulamaz.
+    </footer>
+</div>
+
+<script>
+    // Kopyalanacak kodun tamamı
+    const scriptCode = `(() => {
+  "use strict";
+  if (location.hostname !== "www.instagram.com") {
+    alert("Önce https://www.instagram.com adresini açın.");
+    return;
+  }
+
+  const APP_ID = "iu-app";
+  const STYLE_ID = "iu-style";
+  const IG_HEADERS = { "x-ig-app-id": "936619743392459", "x-requested-with": "XMLHttpRequest" };
+
+  const I18N = {
+    TR: {
+      brand: "İNSTAFOW",
+      by: "Designed By Efa",
+      readyTitle: "Taramaya Hazır",
+      readyDesc: "Yalnızca takip ettiğiniz kişiler üzerinden güvenli ve hızlı tarama yapılacaktır. API limit riski sıfıra yakındır.",
+      btnScan: "Taramayı Başlat",
+      wait: "Bekleniyor...",
+      scanningLabel: "Taranıyor",
+      eta: "Tahmini Kalan:",
+      stopBtn: "🛑 İŞLEMİ DURDUR",
+      stopping: "DURDURULUYOR...",
+      filterBase1: "Geri Takip Yok",
+      filterBase2: "Karşılıklı",
+      filterBase3: "Tümü",
+      filterMod1: "+ Gizli",
+      filterMod2: "+ Onaylı",
+      filterMod3: "+ Resimsiz",
+      searchPH: "İsim veya kullanıcı adı ara...",
+      summary: "Listede {count} kişi var.",
+      rescan: "🔄 Yeniden Tara",
+      selectAll: "Tümünü Seç",
+      dlCsv: "İndir (CSV)",
+      startAction: "İşlemi Başlat",
+      sortDef: "Varsayılan Sıra",
+      sortAZ: "A-Z (İsim)",
+      sortZA: "Z-A (İsim)",
+      alertLimit: "API limiti dolmuş olabilir. Daha sonra deneyin.",
+      alertStop: "İşlem durduruldu.",
+      alertDone: "İşlem başarıyla tamamlandı!",
+      modalTitle: "Sürüm Notları (v8.1)",
+      m1: "Designed By Efa: Geliştirici imzası güncellendi.",
+      m2: "Scroll Fix: Yıldızlama sırasında sayfanın başa kayma sorunu giderildi.",
+      m3: "API Fix: Takipten çıkma isteklerindeki header hatası düzeltildi.",
+      m4: "Dashboard i18n: İstatistik paneli artık seçili dile tam uyumlu.",
+      disclaimer: "Kullanım sorumluluğu size aittir. Geliştirici sorumlu tutulamaz.",
+      btnUnderstand: "Anladım",
+      logOk: "takipten çıkarıldı.",
+      logErr: "hata oluştu!",
+      logErr3: "Acil Fren! Peş peşe hata alındı.",
+      logPause: "Güvenlik Molası",
+      logWait: "Bekleme",
+      st1: "Takip", st2: "Geri Takip Yok", st3: "Karşılıklı", st4: "Korumalı"
+    },
+    EN: {
+      brand: "INSTAFOW",
+      by: "Designed By Efa",
+      readyTitle: "Ready to Scan",
+      readyDesc: "Safe and fast scanning over your followings. Zero risk of API limits.",
+      btnScan: "Start Scanning",
+      wait: "Waiting...",
+      scanningLabel: "Scanning",
+      eta: "Est. Remaining:",
+      stopBtn: "🛑 STOP ACTION",
+      stopping: "STOPPING...",
+      filterBase1: "No Follow-back",
+      filterBase2: "Mutual",
+      filterBase3: "All",
+      filterMod1: "+ Private",
+      filterMod2: "+ Verified",
+      filterMod3: "+ No Avatar",
+      searchPH: "Search name or username...",
+      summary: "{count} users listed.",
+      rescan: "🔄 Rescan",
+      selectAll: "Select All",
+      dlCsv: "Export (CSV)",
+      startAction: "Start Action",
+      sortDef: "Default Sort",
+      sortAZ: "A-Z (Name)",
+      sortZA: "Z-A (Name)",
+      alertLimit: "API limit might be reached. Try again later.",
+      alertStop: "Action stopped.",
+      alertDone: "Action completed successfully!",
+      modalTitle: "Release Notes (v8.1)",
+      m1: "Designed By Efa: Signature updated.",
+      m2: "Scroll Fix: Fixed jumping to top when whitelisting.",
+      m3: "API Fix: Corrected headers in unfollow requests.",
+      m4: "Dashboard i18n: Statistics are now fully translated.",
+      disclaimer: "Use at your own risk. The developer is not responsible.",
+      btnUnderstand: "I Understand",
+      logOk: "unfollowed.",
+      logErr: "error occurred!",
+      logErr3: "Emergency Brake! Consecutive errors.",
+      logPause: "Security Pause",
+      logWait: "Waiting",
+      st1: "Follow", st2: "No Follow-back", st3: "Mutual", st4: "Protected"
+    }
+  };
+
+  const state = {
+    lang: localStorage.getItem("instafow_lang") || "TR",
+    mode: "idle", 
+    minimized: false,
+    users: [], 
+    selected: new Set(),
+    whitelist: new Set(JSON.parse(localStorage.getItem("instafow_whitelist") || "[]")),
+    filters: { base: "not_following_back", private: false, verified: false, noAvatar: false },
+    searchQuery: "",
+    sortMode: "default",
+    cancelRequested: false,
+    progress: { current: 0, total: 0, label: "", note: "" }
+  };
+
+  function t(key, vars = {}) {
+    let str = I18N[state.lang][key] || key;
+    for (const [k, v] of Object.entries(vars)) str = str.replace(\`{\${k}}\`, v);
+    return str;
+  }
+
+  function saveWhitelist() { localStorage.setItem("instafow_whitelist", JSON.stringify(Array.from(state.whitelist))); }
+  function saveToMemory() { sessionStorage.setItem("instafow_users", JSON.stringify(state.users)); }
+  function loadFromMemory() {
+    try {
+      const data = sessionStorage.getItem("instafow_users");
+      if (data) { state.users = JSON.parse(data); return state.users.length > 0; }
+    } catch(e) {} return false;
+  }
+
+  function isDefaultAvatar(url) {
+    return /44884218_345707102882519|464760996_1254146839119862|default/.test(url || "");
+  }
+
+  function mount() {
+    document.getElementById(APP_ID)?.remove();
+    document.getElementById(STYLE_ID)?.remove();
+    const style = document.createElement("style"); style.id = STYLE_ID; style.textContent = CSS; document.head.appendChild(style);
+    const root = document.createElement("div"); root.id = APP_ID; document.body.appendChild(root);
+    if (loadFromMemory()) state.mode = "results";
+    renderShell();
+  }
+
+  function renderShell() {
+    const root = document.getElementById(APP_ID);
+    if (!root || state.minimized) {
+      if (state.minimized) {
+        root.innerHTML = \`<button class="iu-pill" id="iu-expand-btn">\${state.lang === 'TR' ? 'Paneli Aç' : 'Open Panel'}</button>\`;
+        document.getElementById("iu-expand-btn").onclick = () => { state.minimized = false; renderShell(); };
+      }
+      return;
+    }
+    root.innerHTML = \`
+      <section class="iu-panel">
+        <header class="iu-header">
+          <div class="iu-brand"><strong>\${t("brand")}</strong><span class="iu-signature">\${t("by")}</span></div>
+          <div class="iu-actions">
+            <button id="iu-lang-btn" title="Language">\${state.lang === 'TR' ? 'EN' : 'TR'}</button>
+            <button id="iu-info-btn" title="Info">(?)</button>
+            <button id="iu-min-btn">_</button>
+            <button id="iu-close-btn">X</button>
+          </div>
+        </header>
+        <div class="iu-body" id="iu-body"></div>
+      </section>
+    \`;
+    document.getElementById("iu-close-btn").onclick = () => { root.remove(); document.getElementById(STYLE_ID)?.remove(); };
+    document.getElementById("iu-min-btn").onclick = () => { state.minimized = true; renderShell(); };
+    document.getElementById("iu-info-btn").onclick = showInfoDialog;
+    document.getElementById("iu-lang-btn").onclick = () => {
+      state.lang = state.lang === "TR" ? "EN" : "TR";
+      localStorage.setItem("instafow_lang", state.lang);
+      renderShell();
+    };
+    renderBody();
+  }
+
+  function showInfoDialog() {
+    const modal = document.createElement("div"); modal.id = "iu-info-modal";
+    modal.innerHTML = \`
+      <div class="iu-modal-content">
+        <h3>\${t("modalTitle")}</h3>
+        <ul class="iu-info-list">
+          <li><strong>\${t("m1")}</strong></li><li>\${t("m2")}</li><li>\${t("m3")}</li><li>\${t("m4")}</li>
+        </ul>
+        <div class="iu-disclaimer">\${t("disclaimer")}</div>
+        <button class="iu-btn main-btn" id="iu-close-modal">\${t("btnUnderstand")}</button>
+      </div>
+    \`;
+    document.getElementById(APP_ID).querySelector(".iu-panel").appendChild(modal);
+    document.getElementById("iu-close-modal").onclick = () => modal.remove();
+  }
+
+  function renderBody() {
+    const body = document.getElementById("iu-body");
+    if (!body) return;
+
+    if (state.mode === "idle") {
+      body.innerHTML = \`<div class="iu-center"><h2>\${t("readyTitle")}</h2><p>\${t("readyDesc")}</p><button class="iu-btn main-btn" id="iu-start-scan" style="font-size:16px;">\${t("btnScan")}</button></div>\`;
+      document.getElementById("iu-start-scan").onclick = startScan;
+    } else if (state.mode === "results") {
+      renderResultsView(body);
+    } else if (state.mode === "scanning" || state.mode === "unfollowing") {
+      renderProgressView(body);
+    }
+  }
+
+  function renderProgressView(body) {
+      body.innerHTML = \`
+        <div style="display:flex; flex-direction:column; height:100%;">
+          <div class="iu-center" style="padding: 20px; flex:1;">
+            <h2 id="iu-prog-label">\${state.progress.label || t("wait")}</h2>
+            <p id="iu-prog-text" style="font-size:16px; color:#4f8cff; font-weight:bold;">\${state.progress.current} / \${state.progress.total}</p>
+            <p id="iu-eta" style="font-size:13px; color:#888;"></p>
+            <p id="iu-prog-note" style="color:#ffb0b0; font-size:15px; font-weight:bold; margin-top:15px;">\${t("wait")}</p>
+            <div class="iu-log-box" id="iu-log-box" style="height: 200px;"></div>
+          </div>
+          \${state.mode === 'unfollowing' ? \`
+          <div class="iu-footer" style="padding: 18px; background: rgba(239,68,68,0.05); border-top: 1px solid rgba(239,68,68,0.2);">
+            <button class="iu-btn danger-btn iu-pulse" id="iu-stop-btn" style="width:100%; font-size:16px; font-weight:900;">\${t("stopBtn")}</button>
+          </div>\` : ''}
+        </div>\`;
+      if(state.mode === 'unfollowing') document.getElementById("iu-stop-btn").onclick = () => { if(confirm("Are you sure?")) state.cancelRequested = true; };
+  }
+
+  function getFilteredUsers() {
+    let filtered = state.users.filter(u => {
+      if (state.filters.base === "not_following_back" && u.follows_viewer) return false;
+      if (state.filters.base === "mutual" && !u.follows_viewer) return false;
+      if (state.filters.private && !u.is_private) return false;
+      if (state.filters.verified && !u.is_verified) return false;
+      if (state.filters.noAvatar && !isDefaultAvatar(u.profile_pic_url)) return false;
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        return u.username.toLowerCase().includes(q) || (u.full_name || "").toLowerCase().includes(q);
+      }
+      return true;
+    });
+    if (state.sortMode === "az") filtered.sort((a, b) => a.username.localeCompare(b.username));
+    else if (state.sortMode === "za") filtered.sort((a, b) => b.username.localeCompare(a.username));
+    return filtered;
+  }
+
+  function renderResultsView(body) {
+    const display = getFilteredUsers();
+    const stats = {
+      total: state.users.length,
+      notFollowing: state.users.filter(u => !u.follows_viewer).length,
+      mutual: state.users.filter(u => u.follows_viewer).length,
+      protected: state.whitelist.size
+    };
+
+    body.innerHTML = \`
+      <div class="iu-results">
+        <div class="iu-dashboard">
+          <div class="stat-card"><span>\${t("st1")}</span><strong>\${stats.total}</strong></div>
+          <div class="stat-card"><span>\${t("st2")}</span><strong style="color:#ef4444;">\${stats.notFollowing}</strong></div>
+          <div class="stat-card"><span>\${t("st3")}</span><strong style="color:#4ade80;">\${stats.mutual}</strong></div>
+          <div class="stat-card"><span>\${t("st4")}</span><strong id="iu-stat-protected" style="color:#fbbf24;">\${stats.protected}</strong></div>
+        </div>
+
+        <div class="iu-filters-container">
+          <input type="text" id="iu-search-input" class="iu-search" placeholder="\${t("searchPH")}" value="\${state.searchQuery}">
+          <div class="iu-filter-row" style="margin-top:12px;">
+            <button class="iu-chip \${state.filters.base === 'not_following_back' ? 'active' : ''}" data-base="not_following_back">\${t("filterBase1")}</button>
+            <button class="iu-chip \${state.filters.base === 'mutual' ? 'active' : ''}" data-base="mutual">\${t("filterBase2")}</button>
+            <button class="iu-chip \${state.filters.base === 'all' ? 'active' : ''}" data-base="all">\${t("filterBase3")}</button>
+          </div>
+          <div class="iu-filter-row" style="margin-top:8px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.05);">
+            <button class="iu-chip mod \${state.filters.private ? 'active' : ''}" data-mod="private">\${t("filterMod1")}</button>
+            <button class="iu-chip mod \${state.filters.verified ? 'active' : ''}" data-mod="verified">\${t("filterMod2")}</button>
+            <button class="iu-chip mod \${state.filters.noAvatar ? 'active' : ''}" data-mod="noAvatar">\${t("filterMod3")}</button>
+          </div>
+        </div>
+
+        <div class="iu-list-header">
+            <span style="font-size:13px; color:#aaa;">\${t("summary", {count: display.length})}</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <select id="iu-sort-select" class="iu-select-mini">
+                    <option value="default" \&{state.sortMode === 'default' ? 'selected' : ''}>\${t("sortDef")}</option>
+                    <option value="az" \${state.sortMode === 'az' ? 'selected' : ''}>\${t("sortAZ")}</option>
+                    <option value="za" \${state.sortMode === 'za' ? 'selected' : ''}>\${t("sortZA")}</option>
+                </select>
+                <button class="iu-btn-mini" id="iu-rescan-btn">🔄</button>
+                <button class="iu-btn-mini" id="iu-select-all">\${t("selectAll")}</button>
+            </div>
+        </div>
+
+        <div class="iu-list" id="iu-list-container">
+          \${display.map(u => {
+            const isP = state.whitelist.has(u.id);
+            return \`
+            <div class="iu-row \${isP ? 'protected' : ''}" data-row-id="\${u.id}">
+              <input type="checkbox" class="iu-chk" data-id="\${u.id}" \${state.selected.has(u.id) ? "checked" : ""} \${isP ? "disabled" : ""}>
+              <img src="\${u.profile_pic_url}" class="iu-avatar">
+              <div class="iu-info"><a href="https://instagram.com/\${u.username}" target="_blank" class="iu-user-link">@\${u.username}</a><span>\${u.full_name || " "}</span></div>
+              <button class="iu-star-btn \${isP ? 'active' : ''}" data-id="\${u.id}">⭐</button>
+            </div>\`;
+          }).join("")}
+        </div>
+
+        <div class="iu-footer">
+          <button class="iu-btn" id="iu-csv-btn">\${t("dlCsv")}</button>
+          <button class="iu-btn danger-btn" id="iu-action-btn" disabled>\${t("startAction")}</button>
+        </div>
+      </div>
+    \`;
+
+    document.getElementById("iu-search-input").oninput = (e) => { state.searchQuery = e.target.value; renderResultsView(body); };
+    document.getElementById("iu-sort-select").onchange = (e) => { state.sortMode = e.target.value; renderResultsView(body); };
+    document.querySelectorAll(".iu-chip[data-base]").forEach(b => b.onclick = (e) => { state.filters.base = e.target.dataset.base; state.selected.clear(); renderResultsView(body); });
+    document.querySelectorAll(".iu-chip[data-mod]").forEach(b => b.onclick = (e) => { state.filters[e.target.dataset.mod] = !state.filters[e.target.dataset.mod]; state.selected.clear(); renderResultsView(body); });
+    
+    document.querySelectorAll(".iu-star-btn").forEach(b => b.onclick = (e) => {
+      const id = e.target.dataset.id;
+      const row = document.querySelector(\`[data-row-id="\${id}"]\`);
+      const chk = row.querySelector(".iu-chk");
+      if(state.whitelist.has(id)) {
+          state.whitelist.delete(id);
+          b.classList.remove("active"); row.classList.remove("protected"); chk.disabled = false;
+      } else {
+          state.whitelist.add(id); state.selected.delete(id);
+          b.classList.add("active"); row.classList.add("protected"); chk.disabled = true; chk.checked = false;
+      }
+      saveWhitelist();
+      document.getElementById("iu-stat-protected").innerText = state.whitelist.size;
+      updateActionBtn();
+    });
+
+    document.getElementById("iu-rescan-btn").onclick = () => { if(confirm("Reset?")) { sessionStorage.removeItem("instafow_users"); state.mode="idle"; renderBody(); }};
+    document.getElementById("iu-csv-btn").onclick = () => {
+      let csv = "\\uFEFFUser,Name,Link\\n";
+      getFilteredUsers().forEach(u => csv += \`\${u.username},"\${u.full_name || ""}","https://instagram.com/\${u.username}"\\n\`);
+      const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); l.download = \`instafow.csv\`; l.click();
+    };
+
+    document.getElementById("iu-select-all").onclick = () => {
+      const current = getFilteredUsers().filter(u => !state.whitelist.has(u.id));
+      const allSel = current.every(u => state.selected.has(u.id));
+      current.forEach(u => allSel ? state.selected.delete(u.id) : state.selected.add(u.id));
+      renderResultsView(body);
+    };
+
+    document.getElementById("iu-list-container").onchange = (e) => {
+      if (e.target.matches(".iu-chk")) {
+        const id = e.target.dataset.id; e.target.checked ? state.selected.add(id) : state.selected.delete(id);
+        updateActionBtn();
+      }
+    };
+    
+    document.getElementById("iu-action-btn").onclick = () => { if(confirm(\`\${state.selected.size} accounts. OK?\`)) startUnfollow(); };
+    updateActionBtn();
+  }
+
+  function updateActionBtn() {
+    const btn = document.getElementById("iu-action-btn");
+    if(btn) {
+      btn.disabled = state.selected.size === 0;
+      btn.innerText = state.selected.size ? \`\${t("startAction")} (\${state.selected.size})\` : t("startAction");
+    }
+  }
+
+  async function startScan() {
+    sessionStorage.removeItem("instafow_users");
+    state.mode = "scanning"; state.users = []; renderBody();
+    const viewerId = document.cookie.match(/(^|; )ds_user_id=([^;]*)/)?.[2];
+    try {
+      let cursor = "";
+      while (state.mode === "scanning") {
+        const url = \`/graphql/query/?query_hash=3dec7e2c57367ef3da3d987d89f9dbc8&variables=\${encodeURIComponent(JSON.stringify({id: viewerId, first: 50, after: cursor}))}\`;
+        const res = await fetch(url, { headers: IG_HEADERS }).then(r => r.json());
+        const edge = res.data.user.edge_follow;
+        edge.edges.forEach(e => state.users.push({ id: e.node.id, username: e.node.username, full_name: e.node.full_name, profile_pic_url: e.node.profile_pic_url, is_private: e.node.is_private, is_verified: e.node.is_verified, follows_viewer: Boolean(e.node.follows_viewer) }));
+        state.progress = { current: state.users.length, total: edge.count, label: t("scanningLabel") };
+        const lbl = document.getElementById("iu-prog-label"); if(lbl) lbl.innerText = \`Loading: \${state.users.length} / \${edge.count}\`;
+        cursor = edge.page_info?.end_cursor;
+        if (!edge.page_info?.has_next_page || !cursor) break;
+        await new Promise(r => setTimeout(r, 1500));
+      }
+      saveToMemory(); state.mode = "results"; renderBody();
+    } catch (e) { alert(t("alertLimit")); state.mode="idle"; renderBody(); }
+  }
+
+  async function startUnfollow() {
+    state.mode = "unfollowing"; state.cancelRequested = false;
+    const targets = Array.from(state.selected);
+    const csrf = document.cookie.match(/(^|; )csrftoken=([^;]*)/)?.[2];
+    renderBody();
+    let actions = 0, errors = 0;
+    
+    for (let i = 0; i < targets.length; i++) {
+      if (state.cancelRequested) break;
+      const uid = targets[i], uname = state.users.find(u => u.id === uid)?.username;
+      try {
+        const res = await fetch(\`/api/v1/friendships/destroy/\${uid}/\`, { 
+            method: "POST", 
+            headers: { ...IG_HEADERS, "content-type": "application/x-www-form-urlencoded", "x-csrftoken": csrf }
+        });
+        if(res.ok) { 
+            errors = 0; state.selected.delete(uid); state.users = state.users.filter(u => u.id !== uid); saveToMemory(); actions++; 
+            appendLog(\`✓ @\${uname} \${t("logOk")}\`); 
+        } else throw new Error();
+      } catch (e) { 
+          errors++; appendLog(\`✕ @\${uname} \${t("logErr")}\`, "err"); 
+          if(errors >= 3) { alert("LIMIT!"); break; }
+      }
+      const txt = document.getElementById("iu-prog-text"); if(txt) txt.innerText = \`\${i+1} / \${targets.length}\`;
+      const avgSec = 11.5; const totalSec = Math.floor((targets.length - (i+1)) * avgSec) + Math.floor((targets.length - (i+1))/10)*120;
+      const etaEl = document.getElementById("iu-eta"); if(etaEl) etaEl.innerText = \`\${t("eta")} \${Math.floor(totalSec/60)}m \${totalSec%60}s\`;
+
+      if (i < targets.length - 1 && !state.cancelRequested) {
+        let wait = (actions % 10 === 0 && actions > 0) ? 120 : (Math.floor(Math.random() * 7) + 8);
+        for(let s=wait; s>0; s--) { 
+            if(state.cancelRequested) break; 
+            const noteEl = document.getElementById("iu-prog-note");
+            if(noteEl) noteEl.innerText = \`\${wait > 20 ? t("logPause") : t("logWait")}: \${s}s\`; 
+            await new Promise(r => setTimeout(r, 1000)); 
+        }
+      }
+    }
+    state.mode = "results"; renderBody();
+  }
+
+  function appendLog(txt, type="ok") { const box = document.getElementById("iu-log-box"); if(!box) return; const p = document.createElement("p"); p.innerText = txt; p.style.color = type === "ok" ? "#4ade80" : "#f87171"; box.appendChild(p); box.scrollTop = box.scrollHeight; }
+
+  const CSS = \`
+    #\${APP_ID} { position:fixed; inset:0; z-index:999999; pointer-events:none; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    #\${APP_ID} * { box-sizing:border-box; color:#fff; }
+    #\${APP_ID} .iu-panel { pointer-events:auto; position:absolute; right:20px; bottom:20px; width:500px; max-height:85vh; background:#0f0f13; border:1px solid #2d2d35; border-radius:18px; box-shadow:0 30px 60px -10px rgba(0,0,0,0.7); display:flex; flex-direction:column; overflow:hidden; }
+    #\${APP_ID} .iu-header { padding:18px 22px; background:#16161d; border-bottom:1px solid #2d2d35; display:flex; justify-content:space-between; align-items:center; }
+    #\${APP_ID} .iu-brand strong { color:#4f8cff; font-size:22px; letter-spacing:0.5px; }
+    #\${APP_ID} .iu-signature { font-family:cursive; font-size:15px; color:#6ea6ff; margin-left:10px; opacity:0.8; }
+    #\${APP_ID} .iu-actions button { background:none; border:none; color:#666; cursor:pointer; font-weight:bold; margin-left:12px; font-size:16px; }
+    #\${APP_ID} #iu-lang-btn { color:#4ade80; border:1px solid #4ade80; border-radius:4px; padding:2px 6px; font-size:12px; }
+    #\${APP_ID} .iu-body { flex:1; overflow-y:auto; position:relative; }
+    #\${APP_ID} .iu-center { padding:50px 30px; text-align:center; }
+    #\${APP_ID} .iu-dashboard { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; padding:12px; background:rgba(255,255,255,0.02); border-bottom:1px solid #2d2d35; }
+    #\${APP_ID} .stat-card { background:#1a1a23; padding:8px; border-radius:8px; text-align:center; border:1px solid #2d2d35; }
+    #\${APP_ID} .stat-card span { display:block; font-size:9px; color:#888; text-transform:uppercase; margin-bottom:4px; }
+    #\${APP_ID} .stat-card strong { font-size:14px; }
+    #\${APP_ID} .iu-filters-container { padding:18px 22px; border-bottom:1px solid #2d2d35; }
+    #\${APP_ID} .iu-search { width:100%; padding:12px; background:#000; border:1px solid #333; border-radius:10px; outline:none; font-size:15px; }
+    #\${APP_ID} .iu-chip { background:#1a1a23; border:1px solid #333; padding:8px 14px; border-radius:20px; font-size:13px; cursor:pointer; color:#aaa; margin-right:8px; transition:0.2s; }
+    #\${APP_ID} .iu-chip.active { border-color:#4f8cff; color:#4f8cff; background:rgba(79,140,255,0.1); }
+    #\${APP_ID} .iu-chip.mod.active { border-color:#a855f7; color:#a855f7; background:rgba(168,85,247,0.1); }
+    #\${APP_ID} .iu-list-header { display:flex; justify-content:space-between; align-items:center; padding:12px 22px; background:rgba(0,0,0,0.2); }
+    #\${APP_ID} .iu-select-mini { background:#1a1a23; border:1px solid #333; padding:6px; border-radius:6px; font-size:12px; color:#fff; }
+    #\${APP_ID} .iu-btn-mini { background:#2d2d35; border:none; font-size:12px; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:bold; }
+    #\${APP_ID} .iu-list { max-height:420px; overflow-y:auto; }
+    #\${APP_ID} .iu-row { display:flex; align-items:center; padding:14px 22px; border-bottom:1px solid #1a1a23; transition:0.2s; }
+    #\${APP_ID} .iu-row.protected { opacity:0.5; background:rgba(251,191,36,0.03); }
+    #\${APP_ID} .iu-avatar { width:44px; height:44px; border-radius:50%; margin:0 14px; background:#333; }
+    #\${APP_ID} .iu-info { flex:1; overflow:hidden; }
+    #\${APP_ID} .iu-user-link { color:#fff; font-weight:bold; font-size:15px; text-decoration:none; }
+    #\${APP_ID} .iu-info span { display:block; font-size:13px; color:#888; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #\${APP_ID} .iu-star-btn { background:none; border:none; font-size:20px; cursor:pointer; filter:grayscale(1); opacity:0.3; transition:0.2s; }
+    #\${APP_ID} .iu-star-btn.active { filter:grayscale(0); opacity:1; }
+    #\${APP_ID} .iu-log-box { background:#000; border:1px solid #222; border-radius:8px; padding:12px; overflow-y:auto; text-align:left; font-family:monospace; font-size:13px; }
+    #\${APP_ID} .iu-footer { padding:20px 22px; border-top:1px solid #2d2d35; display:flex; justify-content:space-between; gap:15px; }
+    #\${APP_ID} .iu-btn { background:#2d2d35; padding:12px 18px; border-radius:8px; cursor:pointer; font-weight:bold; border:none; font-size:14px; }
+    #\${APP_ID} .main-btn { background:#4f8cff; color:#000; width:100%; font-size:16px; }
+    #\${APP_ID} .danger-btn { background:#ef4444; width:100%; font-size:16px; }
+    #\${APP_ID} .iu-pulse { animation: iu-pulse-anim 2s infinite; }
+    @keyframes iu-pulse-anim { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+    #\${APP_ID} #iu-info-modal { position:absolute; inset:0; background:rgba(0,0,0,0.85); z-index:1000; display:flex; align-items:center; padding:25px; }
+    #\${APP_ID} .iu-modal-content { background:#16161d; padding:25px; border-radius:12px; border:1px solid #2d2d35; width:100%; max-height:100%; overflow-y:auto; }
+    #\${APP_ID} .iu-disclaimer { font-size:12px; color:#ffb0b0; background:rgba(239,68,68,0.1); padding:12px; border-radius:6px; margin-top:15px; }
+    #\${APP_ID} .iu-pill { pointer-events:auto; position:fixed; bottom:20px; right:20px; background:#4f8cff; color:#000; padding:12px 25px; border-radius:30px; font-weight:bold; font-size:14px; border:none; cursor:pointer; box-shadow:0 10px 20px rgba(79,140,255,0.3); }
+  \`;
+  mount();
+})();`;
+
+    const copyBtn = document.getElementById('copyBtn');
+    const btnText = document.getElementById('btnText');
+
+    copyBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(scriptCode);
+            copyBtn.classList.add('copied');
+            btnText.innerText = 'Kopyalandı! ✓';
+            
+            setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                btnText.innerText = 'Kodu Kopyala';
+            }, 3000);
+        } catch (err) {
+            alert('Kopyalama başarısız oldu, lütfen manuel seçip kopyalayın.');
+        }
+    });
+</script>
+
+</body>
+</html>
